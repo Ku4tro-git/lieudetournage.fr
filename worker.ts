@@ -2,11 +2,15 @@
 interface Env { ASSETS: Fetcher }
 
 const HOTE = 'lieudetournage.fr';
+/** Adresses de l'ancien WordPress. */
+const ANCIENNES: Record<string, string> = { '/uncategorized/gladiator-2/': '/film/gladiator/' };
 
 export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
     const officiel = url.hostname === HOTE || url.hostname === `www.${HOTE}`;
+    const ancienne = ANCIENNES[url.pathname.replace(/\/?$/, '/')];
+    if (ancienne) return Response.redirect(new URL(ancienne, officiel ? `https://${HOTE}` : url).toString(), 301);
     const dernier = url.pathname.split('/').pop() ?? '';
     const sansBarre = dernier !== '' && !dernier.includes('.');
     if (officiel && (url.hostname !== HOTE || url.protocol !== 'https:') || sansBarre) {
