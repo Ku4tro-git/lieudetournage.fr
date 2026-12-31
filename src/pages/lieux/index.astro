@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import { filmsPublies, territoires, urlTerritoire } from '../../lib/films';
+const tous = territoires(await filmsPublies());
+const pays = tous.filter((t) => t.chemin.length === 1).sort((a, b) => a.chemin[0]!.localeCompare(b.chemin[0]!, 'fr'));
+---
+<Base titre="Lieux de tournage par pays et par ville" description="Parcourez les lieux de tournage de films et de séries par pays, par région et par ville." fil={[{ nom: 'Pays et villes' }]}>
+  <div class="titre-page"><h1>Pays et villes</h1></div>
+  <div class="panneaux">{pays.map((p) => <section>
+    <h2><a href={p.url}>{p.chemin[0]}</a></h2>
+    <p class="liens">{tous.filter((t) => t.chemin.length > 1 && t.chemin[0] === p.chemin[0] && t.enfants.length === 0).map((t) => <a href={urlTerritoire(t.chemin)}>{t.chemin.at(-1)}</a>)}</p>
+  </section>)}</div>
+</Base>

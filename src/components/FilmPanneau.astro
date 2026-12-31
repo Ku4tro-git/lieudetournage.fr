@@ -1,0 +1,17 @@
+---
+import type { Film } from '../lib/films';
+import { pluriel, urlFilm } from '../lib/films';
+import Fleche from './Fleche.astro';
+interface Props { film: Film; detail?: string; niveau?: 'h2' | 'h3' }
+const { film, detail, niveau: Titre = 'h2' } = Astro.props;
+const pays = [...new Set(film.data.lieux.map((l) => l.territoire[0]))];
+const ou = detail ?? `${pluriel(film.data.lieux.length, 'lieu').replace('lieus', 'lieux')} : ${pays.join(', ')}`;
+---
+<li class={`panneau papier-${film.data.papier}`}>
+  <Fleche taille={56} />
+  <div>
+    <Titre><a href={urlFilm(film)}>{film.data.titre}</a></Titre>
+    <p>{film.data.realisateur.join(', ')}, {film.data.annee}</p>
+    <p>{ou}</p>
+  </div>
+</li>

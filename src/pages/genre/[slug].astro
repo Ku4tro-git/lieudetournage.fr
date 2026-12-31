@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import FilmPanneau from '../../components/FilmPanneau.astro';
+import { filmsPublies, SEUIL_INDEX, slug, type Film } from '../../lib/films';
+export async function getStaticPaths() {
+  const films = await filmsPublies();
+  return [...new Set(films.flatMap((f) => f.data.genres))].map((genre) => ({ params: { slug: slug(genre) }, props: { genre, films: films.filter((f) => f.data.genres.includes(genre)) } }));
+}
+const { genre, films } = Astro.props as { genre: string; films: Film[] };
+---
+<Base titre={`${genre} : lieux de tournage des films et séries`} description={`Où ont été tournés les films et séries du genre ${genre.toLowerCase()} : lieux vérifiés, cartes et adresses.`} index={films.length >= SEUIL_INDEX} fil={[{ nom: 'Films', url: '/films/' }, { nom: genre }]}>
+  <div class="titre-page"><h1>{genre}</h1></div>
+  <ul class="panneaux">{films.map((film) => <FilmPanneau film={film} />)}</ul>
+</Base>

@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Carte from '../components/Carte.astro';
+import FilmPanneau from '../components/FilmPanneau.astro';
+import Recherche from '../components/Recherche.astro';
+import { filmsPublies, territoires, urlFilm } from '../lib/films';
+const films = await filmsPublies();
+const pays = territoires(films).filter((t) => t.chemin.length === 1);
+// Un point par commune et par film : à cette échelle, les rues se confondent.
+const points = films.flatMap((film) => {
+  const vus = new Set<string>();
+  return film.data.lieux.filter((l) => { const k = l.territoire.join('/'); if (vus.has(k)) return false; vus.add(k); return true; })
+    .map((l) => ({ lat: l.lat, lon: l.lon, papier: film.data.papier, titre: `${film.data.titre} : ${l.territoire.at(-1)}, ${l.territoire[0]}`, href: `${urlFilm(film)}#${l.id}` }));
+});
+const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Lieu de tournage', url: Astro.site!.href, inLanguage: 'fr' };
+---
+<Base titre="Lieux de tournage de films et de séries, carte et adresses" description="Trouvez où un film a été tourné, scène par scène, avec la carte, l’adresse et l’accès. Chaque lieu est confirmé par au moins deux sources." donnees={[site]}>
+  <div class="ouverture">
+    <h1>Où ce film <span class="insecable">a-t-il</span> été tourné ?</h1>
+    <Recherche />
+  </div>
+  <div class="monde"><Carte points={points} entiere largeur={1200} hauteur={520} titre="Carte du monde des lieux de tournage" /></div>
+  <section class="section">
+    <h2>Films</h2>
+    <ul class="panneaux">{films.map((film) => <FilmPanneau film={film} niveau="h3" />)}</ul>
+  </section>
+  <section class="section">
+    <h2>Pays</h2>
+    <p class="liens">{pays.map((t) => <a href={t.url}>{t.chemin[0]}</a>)}</p>
+  </section>
+  <section class="section texte">
+    <h2>Deux sources pour chaque lieu</h2>
+    <p>Les lieux de tournage circulent beaucoup en ligne, avec des erreurs recopiées d’un site à l’autre. Ici, un lieu n’est publié que si deux sources indépendantes le confirment, et elles sont citées sous chaque scène. <a href="/methode/">Lire la méthode</a></p>
+  </section>
+</Base>

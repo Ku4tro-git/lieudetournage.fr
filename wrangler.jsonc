@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lieudetournage",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  // Pas encore de domaine : le site vit sur son adresse .workers.dev jusqu'à la bascule validée par JC.
+  // Workers Builds : Build command « npm run build », Deploy command « npx wrangler deploy » (main),
+  // Preview command « npx wrangler preview » (autres branches, jamais en production).
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,52 @@
+---
+interface Props { id?: string }
+const { id = 'recherche' } = Astro.props;
+---
+<form class="recherche" role="search" action="/films/" method="get">
+  <label for={id}>Film, série ou ville</label>
+  <div class="champ">
+    <input id={id} name="q" type="search" autocomplete="off" aria-controls={`${id}-liste`} aria-describedby={`${id}-etat`} />
+    <button type="submit">Chercher</button>
+  </div>
+  <p id={`${id}-etat`} class="etat" role="status"></p>
+  <ul id={`${id}-liste`} class="resultats" hidden></ul>
+</form>
+<script>
+  interface Entree { t: string; d: string; u: string }
+  const simple = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  for (const form of document.querySelectorAll<HTMLFormElement>('form.recherche')) {
+    const champ = form.querySelector('input')!, liste = form.querySelector('ul')!, etat = form.querySelector<HTMLElement>('.etat')!;
+    let donnees: Promise<Entree[]> | undefined;
+    const charger = () => donnees ??= fetch('/recherche.json').then((r) => { if (!r.ok) throw new Error(); return r.json() as Promise<Entree[]>; });
+    const chercher = async () => {
+      const mots = simple(champ.value).split(/\s+/).filter(Boolean);
+      if (!mots.length) { liste.hidden = true; etat.textContent = ''; return []; }
+      const attente = setTimeout(() => { etat.textContent = 'Recherche en cours'; }, 300);
+      try {
+        const saisie = champ.value;
+        const trouves = (await charger()).filter((e: Entree) => { const s = simple(`${e.t} ${e.d}`); return mots.every((m) => s.includes(m)); }).slice(0, 8);
+        if (saisie !== champ.value) return [];
+        liste.replaceChildren(...trouves.map((e: Entree) => {
+          const li = document.createElement('li'), a = document.createElement('a'), d = document.createElement('span');
+          a.href = e.u; a.textContent = e.t; d.textContent = e.d; a.append(d); li.append(a); return li;
+        }));
+        liste.hidden = !trouves.length;
+        etat.textContent = trouves.length ? '' : `Aucune fiche pour « ${champ.value.trim()} » pour l’instant.`;
+        return trouves;
+      } catch {
+        donnees = undefined; liste.hidden = true;
+        etat.textContent = 'La recherche ne répond pas. Réessayez, ou parcourez la liste des films.';
+        return [];
+      } finally { clearTimeout(attente); }
+    };
+    champ.addEventListener('focus', () => { charger().catch(() => { donnees = undefined; }); }, { once: true });
+    champ.addEventListener('input', chercher);
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const r = await chercher();
+      if (r.length) location.href = r[0]!.u; else if (!champ.value.trim()) champ.focus();
+    });
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) { champ.value = q; chercher(); }
+  }
+</script>

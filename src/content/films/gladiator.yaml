@@ -1,0 +1,72 @@
+titre: Gladiator
+type: film
+annee: 2000
+realisateur: [Ridley Scott]
+genres: [Péplum, Action]
+papier: jaune
+description: "Où a été tourné Gladiator ? Les 5 lieux de tournage du film de Ridley Scott, avec carte, scènes et accès : Angleterre, Maroc, Malte, Italie, Californie."
+intro: "L'équipe de Ridley Scott a commencé en février 1999 dans une forêt anglaise, puis a suivi le parcours de Maximus : le Maroc en mars, Malte au printemps, l'Italie en juin. Des prises complémentaires ont été faites en Californie."
+verifie: 2026-12-31
+publication: 2026-12-31
+lieux:
+  - id: bourne-wood
+    nom: Bourne Wood
+    territoire: [Royaume-Uni, Angleterre, Farnham]
+    lat: 51.192222
+    lon: -0.775296
+    precision: zone
+    scene: "La bataille d'ouverture en Germanie, où Maximus mène l'armée romaine contre les tribus germaniques. Le tournage du film a commencé ici le 1er février 1999."
+    visite: "Le bois est ouvert au public et géré par Forestry England. Le parking est gratuit, il n'y a ni toilettes ni transport en commun sur place. La gare la plus proche est celle de Farnham."
+    sources:
+      - { nom: Surrey County Council, url: "https://surreycc.gov.uk/culture-and-leisure/film-office/made-in-surrey/4" }
+      - { nom: AFI Catalog, url: "https://catalog.afi.com/Film/53896-gladiator" }
+      - { nom: Movie Locations, url: "https://movie-locations.com/movies/g/Gladiator.php" }
+      - { nom: Forestry England (accès), url: "https://www.forestryengland.uk/bourne-wood-bourne/access-information" }
+  - id: ait-ben-haddou
+    nom: Ksar d'Aït-ben-Haddou
+    territoire: [Maroc, Drâa-Tafilalet, Aït-ben-Haddou]
+    lat: 31.046848
+    lon: -7.132798
+    precision: zone
+    scene: "La ville de Zucchabar, où Maximus est vendu comme esclave puis combat dans une petite arène de province. L'équipe a tourné dans la région de Ouarzazate en mars 1999."
+    visite: "Le village fortifié est classé au patrimoine mondial de l'Unesco depuis 1987. Il se trouve à environ une demi-heure de route de Ouarzazate."
+    sources:
+      - { nom: Movie Locations, url: "https://movie-locations.com/movies/g/Gladiator.php" }
+      - { nom: Atlas of Wonders, url: "https://atlasofwonders.com/2024/11/where-was-gladiator-filmed-zucchabar.html" }
+      - { nom: Trainline, url: "https://www.thetrainline.com/en-us/via/europe/gladiator-filming-locations-in-europe-to-visit-by-train" }
+  - id: fort-ricasoli
+    nom: Fort Ricasoli
+    territoire: [Malte, Kalkara]
+    lat: 35.896904
+    lon: 14.52747
+    precision: exact
+    scene: "Rome. Les décors de la ville ont été bâtis autour du fort, avec une réplique d'environ un tiers du Colisée. Le reste de l'amphithéâtre a été ajouté en effets numériques."
+    visite: "Le fort est fermé aux visites. On le voit de l'extérieur depuis les jardins d'Upper Barrakka, à La Valette, ou depuis la côte de Kalkara."
+    sources:
+      - { nom: AFI Catalog, url: "https://catalog.afi.com/Film/53896-gladiator" }
+      - { nom: Atlas of Wonders, url: "https://atlasofwonders.com/2024/11/where-was-gladiator-filmed-zucchabar.html" }
+      - { nom: Le Routard (accès), url: "https://www.routard.com/fr/guide/europe/malte/ile-de-malte/kalkara/fort-ricasoli" }
+  - id: terrapille
+    nom: Ferme de Terrapille
+    territoire: [Italie, Toscane, Pienza]
+    lat: 43.06581
+    lon: 11.6655
+    precision: exact
+    scene: "Les champs et le chemin de la maison de Maximus. Dans le film, la ferme est en Espagne ; elle a été tournée dans le val d'Orcia."
+    visite: "La ferme est une maison d'hôtes. Le point de vue se rejoint à pied depuis l'église des Santi Vito e Modesto, au sud de Pienza, par une route de gravier."
+    sources:
+      - { nom: Italy for Movies, url: "https://italyformovies.com/film-serie-tv-games/detail/6578/gladiator" }
+      - { nom: Atlas of Wonders, url: "https://atlasofwonders.com/2024/11/where-was-gladiator-filmed-zucchabar.html" }
+      - { nom: PhotoHound (accès), url: "https://www.photohound.co/spot/terrapille-farmhouse-1002610" }
+  - id: alabama-hills
+    nom: Alabama Hills
+    territoire: [États-Unis, Californie, Lone Pine]
+    lat: 36.6117
+    lon: -118.1472
+    precision: zone
+    scene: "La longue chevauchée de Maximus, qui tente de rentrer chez lui."
+    visite: "Les collines sont une zone naturelle publique gérée par le Bureau of Land Management, à l'ouest de Lone Pine."
+    sources:
+      - { nom: Atlas of Wonders, url: "https://atlasofwonders.com/2024/11/where-was-gladiator-filmed-zucchabar.html" }
+      - { nom: AFI Catalog, url: "https://catalog.afi.com/Film/53896-gladiator" }
+      - { nom: Bureau of Land Management (accès), url: "https://www.blm.gov/alabama-hills-national-scenic-area" }

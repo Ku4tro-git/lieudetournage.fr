@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Carte from '../../components/Carte.astro';
+import Fleche from '../../components/Fleche.astro';
+import FilmPanneau from '../../components/FilmPanneau.astro';
+import { cap, confirmations, dateFr, direction, distanceKm, distanceTexte, filmsPublies, urlFilm, urlGenre, urlTerritoire, type Film } from '../../lib/films';
+
+export async function getStaticPaths() {
+  const films = await filmsPublies();
+  return films.map((film) => ({ params: { slug: film.id }, props: { film, films } }));
+}
+const { film, films } = Astro.props as { film: Film; films: Film[] };
+const { data: d } = film;
+const images = import.meta.glob<{ default: ImageMetadata }>('../../assets/lieux/*.{jpg,png,webp}', { eager: true });
+const photo = (f: string) => { const i = images[`../../assets/lieux/${f}`]; if (!i) throw new Error(`Photo absente : ${f}`); return i.default; };
+const pays = new Set(d.lieux.map((l) => l.territoire[0]));
+const memesPays = films.filter((f) => f.id !== film.id && f.data.lieux.some((l) => pays.has(l.territoire[0]))).slice(0, 4);
+const voir = d.affiliation.filter((a) => a.zone === 'voir'), visiter = d.affiliation.filter((a) => a.zone === 'visiter');
+const etendue = Math.max(...d.lieux.map((l) => l.lon)) - Math.min(...d.lieux.map((l) => l.lon));
+const url = new URL(urlFilm(film), Astro.site).href;
+const donnees = [{
+  '@context': 'https://schema.org', '@type': d.type === 'film' ? 'Movie' : 'TVSeries', name: d.titre, url,
+  ...(d.type === 'film' ? { dateCreated: String(d.annee) } : { startDate: String(d.annee) }), genre: d.genres,
+  director: d.realisateur.map((name) => ({ '@type': 'Person', name })),
+}, {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: `Lieux de tournage de ${d.titre}`,
+  itemListElement: d.lieux.map((l, i) => ({ '@type': 'ListItem', position: i + 1, item: {
+    '@type': 'Place', name: l.nom, url: `${url}#${l.id}`, address: l.adresse ?? [...l.territoire].reverse().join(', '),
+    geo: { '@type': 'GeoCoordinates', latitude: l.lat, longitude: l.lon } } })),
+}];
+const nb = d.lieux.length;
+---
+<Base titre={`Lieux de tournage de ${d.titre} (${d.annee}) : carte et adresses`} description={d.description} donnees={donnees} fil={[{ nom: 'Films', url: '/films/' }, { nom: d.titre }]}>
+  <article class={`papier-${d.papier}`}>
+    <header class="fiche-tete">
+      <div>
+        <h1>Lieux de tournage de {d.titre}</h1>
+        <p class="infos">{d.type === 'film' ? 'Film' : 'Série'} de {d.realisateur.join(' et ')}, {d.annee}. {d.genres.map((g, i) => <>{i > 0 && ', '}<a href={urlGenre(g)}>{g}</a></>)}</p>
+      </div>
+      <p>{d.intro}</p>
+    </header>
+    <div class="reperes">
+      <div class={`fiche-carte ${etendue < 0.3 ? 'ville' : ''}`}>
+        <Carte largeur={840} hauteur={560} titre={`Carte des ${nb} lieux de tournage de ${d.titre}`} points={d.lieux.map((l, i) => ({ lat: l.lat, lon: l.lon, papier: d.papier, numero: i + 1, titre: l.nom, href: `#${l.id}` }))} />
+      </div>
+      <ol>{d.lieux.map((l, i) => <li><a href={`#${l.id}`}><span class="pastille">{i + 1}</span><span><strong>{l.nom}</strong><small>{l.territoire.at(-1)}, {l.territoire[0]}</small></span></a></li>)}</ol>
+    </div>
+    {d.lieux.map((l, i) => {
+      const avant = d.lieux[i - 1];
+      const angle = avant && cap(avant, l);
+      const preuves = confirmations(l), acces = l.sources.filter((s) => !preuves.includes(s));
+      const dx = l.precision === 'exact' ? 0.004 : 0.02;
+      return <section class="lieu" id={l.id}>
+        <div class="lieu-tete">
+          {angle === undefined ? <span class="depart" aria-hidden="true">1</span> : <Fleche angle={angle - 90} taille={72} />}
+          <div><h2>{l.nom}</h2><p>{l.adresse ?? <a href={urlTerritoire(l.territoire)}>{[...l.territoire].reverse().join(', ')}</a>}</p></div>
+          {avant && <p class="distance">{distanceTexte(distanceKm(avant, l))} {direction(angle!)} du lieu {i}</p>}
+        </div>
+        <div class={`lieu-corps ${l.photo ? '' : 'sans-photo'}`}>
+          {l.photo && <figure class="photo">
+            <Image src={photo(l.photo.fichier)} alt={l.photo.alt} widths={[400, 700, 1100]} sizes="(max-width: 860px) 100vw, 660px" width={1100} loading="lazy" />
+            <figcaption>Photo : <a href={l.photo.page} rel="nofollow">{l.photo.auteur}</a>, {l.photo.licenceUrl ? <a href={l.photo.licenceUrl} rel="nofollow license">{l.photo.licence}</a> : l.photo.licence}, recadrée</figcaption>
+          </figure>}
+          <div class="infos-lieu">
+            <div>
+              <h3>La scène</h3><p>{l.scene}</p>
+              {l.visite && <><h3>Sur place</h3><p>{l.visite}</p></>}
+            </div>
+            <div>
+              <h3>Confirmé par {preuves.length} sources</h3>
+              <p class="preuves">{preuves.map((s, j) => <>{j > 0 && ', '}<a href={s.url} rel="nofollow">{s.nom}</a></>)}{acces.length > 0 && <>. Accès : {acces.map((s) => <a href={s.url} rel="nofollow">{s.nom.replace(' (accès)', '')}</a>)}</>}</p>
+              <div class="plan" data-src={`https://www.openstreetmap.org/export/embed.html?bbox=${l.lon - dx},${l.lat - dx * 0.55},${l.lon + dx},${l.lat + dx * 0.55}&layer=mapnik&marker=${l.lat},${l.lon}`} data-nom={l.nom}>
+                <p class="liens"><a href={`https://www.openstreetmap.org/?mlat=${l.lat}&mlon=${l.lon}#map=${l.precision === 'exact' ? 17 : 14}/${l.lat}/${l.lon}`} rel="nofollow">Ouvrir le plan sur OpenStreetMap</a></p>
+                {l.precision === 'zone' && <small>Le repère indique la zone du tournage, pas un point exact.</small>}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>;
+    })}
+    {d.affiliation.length > 0 && <aside class="affiliation">
+      {voir.length > 0 && <><h2>Voir {d.titre}</h2><p class="liens">{voir.map((a) => <a href={a.url} rel="sponsored nofollow">{a.libelle}</a>)}</p></>}
+      {visiter.length > 0 && <><h2>Aller sur place</h2><p class="liens">{visiter.map((a) => <a href={a.url} rel="sponsored nofollow">{a.libelle}</a>)}</p></>}
+      <p class="preuves">Liens affiliés : si vous achetez par leur intermédiaire, le site touche une commission, sans surcoût pour vous.</p>
+    </aside>}
+    <p class="preuves section">Lieux vérifiés le {dateFr(d.verifie)}. Vérifiez les accès avant de vous déplacer.</p>
+  </article>
+  {memesPays.length > 0 && <section class="section"><h2>Aussi tournés dans ces pays</h2><ul class="panneaux">{memesPays.map((f) => <FilmPanneau film={f} niveau="h3" />)}</ul></section>}
+</Base>
+<script>
+  // Le plan interactif vient d'OpenStreetMap : il n'est chargé qu'à la demande.
+  for (const plan of document.querySelectorAll<HTMLElement>('.plan')) {
+    const bouton = document.createElement('button');
+    bouton.type = 'button'; bouton.className = 'bouton'; bouton.textContent = 'Afficher le plan';
+    const note = document.createElement('small');
+    note.textContent = 'Le plan est chargé depuis openstreetmap.org, qui reçoit alors votre adresse IP.';
+    bouton.addEventListener('click', () => {
+      const cadre = document.createElement('iframe');
+      cadre.src = plan.dataset.src!; cadre.title = `Plan : ${plan.dataset.nom}`;
+      bouton.replaceWith(cadre); note.remove(); cadre.focus();
+    });
+    plan.prepend(bouton, note);
+  }
+</script>

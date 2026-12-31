@@ -1,0 +1,8 @@
+---
+/** La flèche des panneaux de fléchage de tournage. angle : 0 = vers la droite. */
+interface Props { angle?: number; taille?: number }
+const { angle = 0, taille = 48 } = Astro.props;
+---
+<svg class="fleche" width={taille} height={taille} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+  <path d="M4 18h21V7l19 17-19 17V30H4z" transform={`rotate(${Math.round(angle)} 24 24)`} fill="currentColor" />
+</svg>

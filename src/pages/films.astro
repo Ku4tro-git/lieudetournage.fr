@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import FilmPanneau from '../components/FilmPanneau.astro';
+import Recherche from '../components/Recherche.astro';
+import { filmsPublies, urlGenre } from '../lib/films';
+const films = await filmsPublies();
+const genres = [...new Set(films.flatMap((f) => f.data.genres))].sort((a, b) => a.localeCompare(b, 'fr'));
+---
+<Base titre="Tous les films et séries avec leurs lieux de tournage" description="La liste des films et des séries dont les lieux de tournage ont été vérifiés, avec la carte et les adresses de chacun." fil={[{ nom: 'Films' }]}>
+  <div class="ouverture"><h1>Films et séries</h1><Recherche /></div>
+  <ul class="panneaux">{films.map((film) => <FilmPanneau film={film} />)}</ul>
+  <section class="section"><h2>Genres</h2><p class="liens">{genres.map((g) => <a href={urlGenre(g)}>{g}</a>)}</p></section>
+</Base>

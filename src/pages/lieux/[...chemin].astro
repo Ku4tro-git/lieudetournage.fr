@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import Carte from '../../components/Carte.astro';
+import FilmPanneau from '../../components/FilmPanneau.astro';
+import { filmsPublies, SEUIL_INDEX, territoires, urlFilm, urlTerritoire, type Territoire } from '../../lib/films';
+export async function getStaticPaths() {
+  return territoires(await filmsPublies()).map((t) => ({ params: { chemin: t.url.slice('/lieux/'.length, -1) }, props: { t } }));
+}
+const { t } = Astro.props as { t: Territoire };
+const nom = t.chemin.at(-1)!;
+const fil = [{ nom: 'Pays et villes', url: '/lieux/' }, ...t.chemin.map((n, i) => (i < t.chemin.length - 1 ? { nom: n, url: urlTerritoire(t.chemin.slice(0, i + 1)) } : { nom: n }))];
+const points = t.films.flatMap(({ film, lieux }) => lieux.map((l) => ({ lat: l.lat, lon: l.lon, papier: film.data.papier, titre: `${film.data.titre} : ${l.nom}`, href: `${urlFilm(film)}#${l.id}` })));
+---
+<Base titre={`Films et séries tournés à cet endroit : ${t.chemin.join(', ')}`} description={`Les films et séries tournés à cet endroit : ${[...t.chemin].reverse().join(', ')}. Lieux vérifiés, scènes, carte et adresses.`} index={t.films.length >= SEUIL_INDEX} fil={fil}>
+  <div class="titre-page"><h1>{nom} : films et séries tournés sur place</h1></div>
+  {points.length > 1 && <div class="ville"><Carte points={points} largeur={1200} hauteur={480} titre={`Carte des lieux de tournage : ${nom}`} /></div>}
+  <section class="section"><ul class="panneaux">{t.films.map(({ film, lieux }) => <FilmPanneau film={film} detail={lieux.map((l) => l.nom).join(', ')} />)}</ul></section>
+  {t.enfants.length > 0 && <section class="section"><h2>Plus précisément</h2><p class="liens">{t.enfants.map((e) => <a href={urlTerritoire(e)}>{e.at(-1)}</a>)}</p></section>}
+</Base>

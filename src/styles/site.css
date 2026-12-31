@@ -1,0 +1,93 @@
+/* Le monde du site : les feuilles de couleur fléchées que les équipes de tournage collent sur les poteaux. */
+:root {
+  --fond: #f3f5f1; --surface: #fbfcfa; --releve: #e6eae3;
+  --texte: #1c2521; --second: #4a554f; --attenue: #66706a; --filet: rgb(28 37 33 / .14);
+  --jaune: #f2cb45; --vert: #9fcb7a; --rose: #f0a9b4; --bleu: #9cc7e4; --orange: #f0a765;
+  --courbe: cubic-bezier(.22, 1, .36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 400 17px/28px 'Overpass Variable', 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-weight: 600; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(36px, 5.4vw, 64px); line-height: 1.06; }
+h2 { font-size: 28px; line-height: 32px; }
+h3 { font-size: 20px; line-height: 28px; }
+.insecable { white-space: nowrap; }
+p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--texte); outline-offset: 3px; border-radius: 4px; }
+main { display: block; max-width: 1200px; margin: 0 auto; padding: 0 24px 96px; }
+.evitement { position: absolute; left: -999px; } .evitement:focus { left: 16px; top: 8px; background: var(--texte); color: var(--fond); padding: 8px 16px; z-index: 2; }
+.papier-jaune { --papier: var(--jaune); } .papier-vert { --papier: var(--vert); } .papier-rose { --papier: var(--rose); } .papier-bleu { --papier: var(--bleu); } .papier-orange { --papier: var(--orange); }
+
+.entete { max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; }
+.logo { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; text-decoration: none; min-height: 44px; }
+.entete nav, .pied nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.entete nav a, .pied nav a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; } .entete nav a:hover, .pied nav a:hover { text-decoration: underline; }
+.pied { max-width: 1200px; margin: 0 auto; padding: 24px; border-top: 1px solid var(--filet); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; font-size: 15px; color: var(--second); }
+.fil { padding: 16px 0 0; font-size: 15px; line-height: 24px; color: var(--second); }
+.fil ol { display: flex; flex-wrap: wrap; } .fil li + li::before { content: '/'; padding: 0 8px; color: var(--attenue); }
+
+/* Accueil */
+.ouverture { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 32px 64px; align-items: end; padding: 64px 0 40px; }
+.recherche label { display: block; font-weight: 600; margin-bottom: 8px; }
+.champ { display: flex; gap: 8px; }
+.champ input { flex: 1; min-width: 0; height: 48px; border: 2px solid var(--texte); border-radius: 6px; background: var(--surface); color: inherit; font: inherit; padding: 0 12px; }
+.champ button, .bouton { height: 48px; border: 0; border-radius: 6px; background: var(--texte); color: var(--fond); font: inherit; font-weight: 600; padding: 0 20px; cursor: pointer; transition: background-color .15s var(--courbe); }
+.champ button:hover, .bouton:hover { background: #35423b; }
+.recherche { position: relative; } .etat { min-height: 28px; font-size: 15px; color: var(--second); }
+.resultats { position: absolute; z-index: 3; left: 0; right: 0; top: 92px; background: var(--surface); border: 2px solid var(--texte); border-radius: 6px; overflow: hidden; }
+.resultats a { display: block; padding: 8px 12px; font-weight: 600; text-decoration: none; } .resultats a:hover, .resultats a:focus { background: var(--releve); } .resultats span { display: block; font-weight: 400; font-size: 15px; line-height: 20px; color: var(--second); }
+
+/* Cartes */
+.carte { width: 100%; height: auto; border-radius: 8px; }
+.carte .mer { fill: #dfe7e6; } .carte .terre { fill: var(--surface); } .carte .frontieres { fill: none; stroke: rgb(28 37 33 / .2); stroke-width: .7; }
+.ville .mer { fill: var(--releve); } .ville .terre { stroke: rgb(28 37 33 / .25); stroke-width: 1.5; }
+.carte .graticule { fill: none; stroke: rgb(28 37 33 / .07); } .quartier { font-size: 20px; fill: var(--attenue); text-anchor: middle; }
+.trajet { fill: none; stroke: var(--texte); stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+.point { fill: var(--papier); stroke: var(--texte); stroke-width: 2.5; } .etiquette { fill: var(--papier); stroke: var(--texte); stroke-width: 2; } .pied, .carte .pied { fill: var(--texte); } .attache { stroke: var(--texte); stroke-width: 2; }
+.numero { font-size: 18px; font-weight: 600; text-anchor: middle; dominant-baseline: central; fill: var(--texte); }
+.carte a:hover .etiquette, .carte a:hover .point, .carte a:focus .etiquette { fill: var(--texte); } .carte a:hover .numero, .carte a:focus .numero { fill: var(--fond); }
+footer.pied { background: none; }
+
+/* Panneaux fléchés : un film, une couleur */
+.panneaux { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap: 16px; }
+.panneau { position: relative; background: var(--papier); border-radius: 4px; padding: 24px; display: flex; gap: 24px; align-items: center; min-height: 176px; }
+.panneau .fleche { flex: none; } .panneau a { text-decoration: none; } .panneau a::after { content: ''; position: absolute; inset: 0; border-radius: 4px; }
+.panneau:hover a { text-decoration: underline; text-decoration-thickness: 3px; } .panneau h2, .panneau h3 { font-size: 28px; line-height: 32px; margin-bottom: 8px; } .panneau a:focus-visible { outline: 0; } .panneau a:focus-visible::after { outline: 3px solid var(--texte); outline-offset: 3px; }
+.section { margin-top: 80px; } .section > h2 { margin-bottom: 24px; }
+.texte { max-width: 68ch; } .texte h2 { margin: 48px 0 12px; } .texte p + p, .texte ul { margin-top: 16px; } .texte li { padding-left: 20px; position: relative; } .texte li::before { content: ''; position: absolute; left: 2px; top: 12px; width: 6px; height: 6px; background: var(--texte); }
+.titre-page { padding: 32px 0 40px; } .titre-page p { margin-top: 20px; max-width: 62ch; font-size: 19px; line-height: 30px; color: var(--second); }
+.a-completer { background: var(--jaune); padding: 2px 6px; }
+.liens { display: flex; flex-wrap: wrap; gap: 4px 24px; } .liens a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+
+/* Fiche */
+.fiche-tete { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 24px 64px; align-items: end; padding: 32px 0; }
+.fiche-tete p { color: var(--second); } .fiche-tete .infos { margin-top: 16px; font-size: 19px; }
+.reperes { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; }
+.reperes ol a { display: grid; grid-template-columns: 32px 1fr; gap: 12px; padding: 8px 0; min-height: 48px; line-height: 24px; text-decoration: none; align-items: center; } .reperes ol a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; }
+.reperes ol strong { display: block; font-weight: 600; } .reperes ol small { display: block; font-size: 15px; line-height: 20px; color: var(--second); }
+.pastille { width: 32px; height: 32px; display: grid; place-items: center; background: var(--papier); border-radius: 4px; font-size: 18px; font-weight: 600; line-height: 1; padding-top: 2px; }
+.lieu { margin-top: 80px; }
+.lieu-tete { background: var(--papier); border-radius: 4px; padding: 20px 24px; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 24px; align-items: center; }
+.lieu-tete .fleche { width: 72px; height: 72px; } .lieu-tete .depart { font-size: 48px; font-weight: 600; line-height: 72px; text-align: center; padding-top: 6px; }
+.lieu-tete h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.12; } .lieu-tete .distance { text-align: right; font-weight: 600; line-height: 24px; max-width: 200px; }
+.lieu-corps { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 48px; padding-top: 24px; } .lieu-corps.sans-photo { grid-template-columns: minmax(0, 1fr); }
+.lieu-corps.sans-photo .infos-lieu { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 48px; }
+.photo img { width: 100%; height: auto; border-radius: 4px; background: var(--releve); } .photo figcaption { font-size: 14px; line-height: 20px; color: var(--attenue); margin-top: 8px; } figure { margin: 0; }
+.lieu h3 { margin: 24px 0 4px; } .infos-lieu > div > h3:first-child { margin-top: 0; } .preuves { font-size: 15px; line-height: 24px; color: var(--second); }
+.plan { margin-top: 16px; } .plan iframe { width: 100%; height: 360px; border: 0; border-radius: 4px; display: block; background: var(--releve); } .plan .bouton { background: var(--releve); color: var(--texte); } .plan .bouton:hover { background: #d7ddd3; } .plan small { display: block; font-size: 14px; line-height: 20px; color: var(--attenue); margin-top: 8px; }
+.affiliation { margin-top: 80px; padding: 24px; background: var(--releve); border-radius: 8px; }
+
+@media (max-width: 860px) {
+  .ouverture, .fiche-tete, .reperes, .lieu-corps, .lieu-corps.sans-photo .infos-lieu { grid-template-columns: minmax(0, 1fr); } .ouverture { padding: 32px 0; } .lieu-corps.sans-photo .infos-lieu > div + div h3:first-child { margin-top: 24px; }
+  main { padding: 0 16px 64px; } .entete, .pied { padding-left: 16px; padding-right: 16px; }
+  .monde { margin: 0 -16px; overflow: hidden; } .monde .carte { width: 190%; max-width: none; margin-left: -28%; border-radius: 0; }
+  .lieu, .section { margin-top: 56px; } .lieu-tete { grid-template-columns: 48px minmax(0, 1fr); gap: 4px 16px; padding: 16px; } .lieu-tete .fleche { width: 48px; height: 48px; } .lieu-tete .depart { font-size: 36px; line-height: 48px; } .lieu-tete .distance { grid-column: 2; text-align: left; max-width: none; }
+  .panneau { padding: 20px; gap: 16px; min-height: 0; } .panneau h2, .panneau h3 { font-size: 24px; line-height: 28px; }
+  .fiche-carte .etiquette, .fiche-carte .numero { transform: scale(1.6); transform-box: fill-box; transform-origin: center; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

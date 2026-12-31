@@ -1,0 +1,57 @@
+---
+import '@fontsource-variable/overpass/wght.css';
+import '../styles/site.css';
+import Logo from '../components/Logo.astro';
+interface Props { titre: string; description: string; index?: boolean; image?: string; donnees?: unknown[]; fil?: { nom: string; url?: string }[] }
+const { titre, description, index = true, image = '/partage.png', donnees = [], fil = [] } = Astro.props;
+const canonique = new URL(Astro.url.pathname, Astro.site).href;
+const miettes = fil.length ? [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [{ nom: 'Accueil', url: '/' }, ...fil].map((f, i) => ({
+    '@type': 'ListItem', position: i + 1, name: f.nom, item: f.url ? new URL(f.url, Astro.site).href : canonique })),
+}] : [];
+const json = [...donnees, ...miettes];
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    {index ? <link rel="canonical" href={canonique} /> : <meta name="robots" content="noindex, follow" />}
+    <meta property="og:site_name" content="Lieu de tournage" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={new URL(image, Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icone.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f3f5f1" />
+    {json.map((d) => <script is:inline type="application/ld+json" set:html={JSON.stringify(d).replace(/</g, '\\u003c')} />)}
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <header class="entete">
+      <a class="logo" href="/">
+        <Logo />
+        Lieu de tournage
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="/films/">Films</a><a href="/lieux/">Pays et villes</a><a href="/methode/">Méthode</a>
+      </nav>
+    </header>
+    <main id="contenu">
+      {fil.length > 0 && <nav class="fil" aria-label="Fil d’Ariane"><ol><li><a href="/">Accueil</a></li>{fil.map((f) => <li>{f.url ? <a href={f.url}>{f.nom}</a> : <span aria-current="page">{f.nom}</span>}</li>)}</ol></nav>}
+      <slot />
+    </main>
+    <footer class="pied">
+      <p>© {new Date().getFullYear()} lieudetournage.fr</p>
+      <nav aria-label="Pied de page">
+        <a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="/conditions/">Conditions d’utilisation</a>
+      </nav>
+    </footer>
+  </body>
+</html>
