@@ -1,0 +1,58 @@
+---
+import { geoGraticule10, geoMercator, geoNaturalEarth1, geoPath } from 'd3-geo';
+import { feature, mesh } from 'topojson-client';
+import monde from 'world-atlas/countries-50m.json';
+import paris from '../data/paris-arrondissements.json';
+
+/** Carte dessinée à la construction : aucun appel à un service extérieur. */
+interface Point { lat: number; lon: number; papier: string; numero?: number; titre: string; href?: string }
+interface Props { points: Point[]; largeur?: number; hauteur?: number; entiere?: boolean; titre: string }
+const { points, largeur = 960, hauteur = 520, entiere = false, titre } = Astro.props;
+
+const topo = monde as any;
+const pays = feature(topo, topo.objects.countries) as any;
+const frontieres = mesh(topo, topo.objects.countries, (a: any, b: any) => a !== b);
+const etendue = Math.max(...points.map((p) => p.lon)) - Math.min(...points.map((p) => p.lon));
+const enVille = !entiere && etendue < 0.3;
+const nuage: any = { type: 'MultiPoint', coordinates: points.map((p) => [p.lon, p.lat]) };
+const marge = 64;
+const cadre: [[number, number], [number, number]] = [[marge, marge], [largeur - marge, hauteur - marge]];
+
+const projection = entiere
+  ? geoNaturalEarth1().fitExtent([[0, 4], [largeur, hauteur + 88]], { type: 'Sphere' } as any)
+  : enVille ? geoMercator().fitExtent(cadre, nuage) : geoNaturalEarth1().fitExtent(cadre, nuage);
+projection.clipExtent([[-10, -10], [largeur + 10, hauteur + 10]]);
+const chemin = geoPath(projection);
+chemin.digits(1);
+
+// Les numéros trop proches sont écartés le long d'un petit trait.
+const poses = points.map((p) => { const [x, y] = projection([p.lon, p.lat])!; return { ...p, x, y, ex: x, ey: y }; });
+if (!entiere) for (let tour = 0; tour < 60; tour++) for (const a of poses) for (const b of poses) {
+  if (a === b) continue;
+  const dx = b.ex - a.ex || 0.1, dy = b.ey - a.ey || 0.1, d = Math.hypot(dx, dy);
+  if (d < 40) { const f = (40 - d) / 2 / d; a.ex -= dx * f; a.ey -= dy * f; b.ex += dx * f; b.ey += dy * f; }
+}
+const quartiers = enVille ? (paris as any).features : [];
+---
+<svg class="carte" viewBox={`0 0 ${largeur} ${hauteur}`} role="img" aria-label={titre}>
+  <rect class="mer" width={largeur} height={hauteur} />
+  {enVille ? quartiers.map((q: any) => {
+    const [x, y] = chemin.centroid(q);
+    return <>
+      <path class="terre" d={chemin(q)} />
+      {x > 24 && x < largeur - 24 && y > 16 && y < hauteur - 16 && <text class="quartier" x={x} y={y}>{q.properties.n}<tspan dy="-6" font-size="11">e</tspan></text>}
+    </>;
+  }) : <>
+    {!entiere && <path class="graticule" d={chemin(geoGraticule10())} />}
+    <path class="terre" d={chemin(pays)} />
+    <path class="frontieres" d={chemin(frontieres as any)} />
+  </>}
+  {!entiere && poses.length > 1 && <polyline class="trajet" points={poses.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ')} />}
+  {poses.map((p) => {
+    const corps = p.numero === undefined
+      ? <><circle cx={p.x} cy={p.y} r="16" fill="transparent" /><circle class={`point papier-${p.papier}`} cx={p.x} cy={p.y} r="8" /></>
+      : <><line class="attache" x1={p.x} y1={p.y} x2={p.ex} y2={p.ey} /><circle class="pied" cx={p.x} cy={p.y} r="3" />
+          <rect class={`etiquette papier-${p.papier}`} x={p.ex - 16} y={p.ey - 16} width="32" height="32" rx="4" /><text class="numero" x={p.ex} y={p.ey}>{p.numero}</text></>;
+    return p.href ? <a href={p.href} aria-label={p.titre}><title>{p.titre}</title>{corps}</a> : <g><title>{p.titre}</title>{corps}</g>;
+  })}
+</svg>
