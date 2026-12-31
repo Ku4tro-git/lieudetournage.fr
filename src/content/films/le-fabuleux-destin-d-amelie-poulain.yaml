@@ -1,0 +1,82 @@
+titre: Le Fabuleux Destin d'Amélie Poulain
+type: film
+annee: 2001
+realisateur: [Jean-Pierre Jeunet]
+genres: [Comédie romantique]
+papier: vert
+description: "Où a été tourné Amélie Poulain ? Le café, l'épicerie, le métro et 3 autres lieux de tournage à Paris, avec carte, scènes et adresses."
+intro: "Jean-Pierre Jeunet a tourné Amélie Poulain dans les rues de Paris, surtout à Montmartre. Le café et l'épicerie existent toujours, et quatre des six lieux de cette page se rejoignent à pied."
+verifie: 2026-12-31
+publication: 2026-12-31
+lieux:
+  - id: cafe-des-deux-moulins
+    nom: Café des Deux Moulins
+    adresse: 15 rue Lepic, 75018 Paris
+    territoire: [France, Île-de-France, Paris]
+    lat: 48.884898
+    lon: 2.333703
+    precision: exact
+    scene: "Le café où Amélie est serveuse. La salle et même les toilettes apparaissent dans le film."
+    visite: "C'est un vrai café, en activité, à l'angle de la rue Cauchois. Métro Blanche."
+    sources:
+      - { nom: Paris je t'aime, url: "https://parisjetaime.com/decouvrir-paris/guides-thematiques/balades-sur-les-traces-de-tournages-cinema-a-paris/montmartre-fait-son-cinema/le-montmartre-d-amelie-poulain" }
+      - { nom: British Film Institute, url: "https://www.bfi.org.uk/features/paris-amelie-locations" }
+      - { nom: Movie Locations, url: "https://movie-locations.com/movies/a/Amelie.php" }
+  - id: maison-collignon
+    nom: Épicerie Collignon
+    adresse: 56 rue des Trois-Frères, 75018 Paris
+    territoire: [France, Île-de-France, Paris]
+    lat: 48.885627
+    lon: 2.33836
+    precision: exact
+    scene: "L'épicerie de Collignon, où travaille Lucien, au pied de l'immeuble d'Amélie."
+    visite: "La boutique, Au Marché de la Butte, a gardé le nom du film sur sa façade. Métro Abbesses."
+    sources:
+      - { nom: Sortiraparis, url: "https://www.sortiraparis.com/en/what-to-visit-in-paris/walks/articles/292056-amelie-poulain-25-heads-out-for-a-stroll-tracing-the-footsteps-of-the-film-through-paris" }
+      - { nom: British Film Institute, url: "https://www.bfi.org.uk/features/paris-amelie-locations" }
+      - { nom: Movie Locations, url: "https://movie-locations.com/movies/a/Amelie.php" }
+  - id: lamarck-caulaincourt
+    nom: Station Lamarck-Caulaincourt
+    territoire: [France, Île-de-France, Paris]
+    lat: 48.889755
+    lon: 2.338768
+    precision: exact
+    scene: "Amélie accompagne un aveugle et lui décrit la rue jusqu'à l'entrée du métro."
+    visite: "Métro Lamarck-Caulaincourt, ligne 12."
+    sources:
+      - { nom: Movie Locations, url: "https://movie-locations.com/movies/a/Amelie.php" }
+      - { nom: Sortiraparis, url: "https://www.sortiraparis.com/en/what-to-visit-in-paris/walks/articles/292056-amelie-poulain-25-heads-out-for-a-stroll-tracing-the-footsteps-of-the-film-through-paris" }
+  - id: square-louise-michel
+    nom: Square Louise-Michel
+    territoire: [France, Île-de-France, Paris]
+    lat: 48.885382
+    lon: 2.343539
+    precision: zone
+    scene: "Le jeu de piste au pied du Sacré-Cœur : Nino suit les flèches bleues pour récupérer son album."
+    visite: "Le jardin descend de la basilique jusqu'au manège, en bas de la butte. Métro Anvers."
+    sources:
+      - { nom: British Film Institute, url: "https://www.bfi.org.uk/features/paris-amelie-locations" }
+      - { nom: Movie Locations, url: "https://movie-locations.com/movies/a/Amelie.php" }
+  - id: gare-de-l-est
+    nom: Gare de l'Est
+    territoire: [France, Île-de-France, Paris]
+    lat: 48.877097
+    lon: 2.359491
+    precision: exact
+    scene: "Le photomaton, le hall et la rue d'Alsace, où commence la poursuite de Nino et où Amélie trouve son album."
+    visite: "La gare a été rénovée depuis le film. Métro Gare de l'Est."
+    sources:
+      - { nom: Paris je t'aime, url: "https://parisjetaime.com/decouvrir-paris/guides-thematiques/balades-sur-les-traces-de-tournages-cinema-a-paris/montmartre-fait-son-cinema/le-montmartre-d-amelie-poulain" }
+      - { nom: British Film Institute, url: "https://www.bfi.org.uk/features/paris-amelie-locations" }
+      - { nom: Movie Locations, url: "https://movie-locations.com/movies/a/Amelie.php" }
+  - id: canal-saint-martin
+    nom: Canal Saint-Martin
+    territoire: [France, Île-de-France, Paris]
+    lat: 48.873372
+    lon: 2.363728
+    precision: zone
+    scene: "Amélie y fait des ricochets."
+    visite: "Les sources situent la scène le long des quais de Valmy et de Jemmapes, sans donner d'adresse précise."
+    sources:
+      - { nom: Paris je t'aime, url: "https://parisjetaime.com/decouvrir-paris/guides-thematiques/balades-sur-les-traces-de-tournages-cinema-a-paris/montmartre-fait-son-cinema/le-montmartre-d-amelie-poulain" }
+      - { nom: Sortiraparis, url: "https://www.sortiraparis.com/en/what-to-visit-in-paris/walks/articles/292056-amelie-poulain-25-heads-out-for-a-stroll-tracing-the-footsteps-of-the-film-through-paris" }
