@@ -3,7 +3,12 @@
   "name": "lieudetournage",
   "main": "worker.ts",
   "compatibility_date": "2026-12-01",
-  // Pas encore de domaine : le site vit sur son adresse .workers.dev jusqu'à la bascule validée par JC.
+  // Domaine : routes classiques. Elles n'agissent que lorsque les lignes DNS sont en « Proxied » dans Cloudflare.
+  // Repasser ces lignes en « DNS only » rend la main à Hostinger tant que les CNAME y pointent.
+  "routes": [
+    { "pattern": "lieudetournage.fr/*", "zone_name": "lieudetournage.fr" },
+    { "pattern": "www.lieudetournage.fr/*", "zone_name": "lieudetournage.fr" }
+  ],
   // Workers Builds : Build command « npm run build », Deploy command « npx wrangler deploy » (main),
   // Preview command « npx wrangler preview » (autres branches, jamais en production).
   "workers_dev": true,

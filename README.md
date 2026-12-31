@@ -34,5 +34,4 @@ Cloudflare Workers Builds, à chaque push sur `main` :
 - Deploy command : `npx wrangler deploy`
 - Preview command (autres branches) : `npx wrangler preview`, pour qu'elles ne partent jamais en production
 
-L'adresse de test en `.workers.dev` est en `noindex`. Le domaine se déclare dans `wrangler.jsonc` (`routes`) le jour de la bascule.
-Les pages légales contiennent des mentions `[À compléter…]` à remplir avant.
+L'adresse de test en `.workers.dev` est en `noindex`. Le domaine est déclaré dans `wrangler.jsonc` (`routes`) et n'agit que si ses lignes DNS sont en "Proxied" dans Cloudflare.
